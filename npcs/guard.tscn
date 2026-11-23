@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://e77espp0yy66"]
+
+[ext_resource type="Script" uid="uid://cwpjyacre3l3y" path="res://npcs/guard.gd" id="1_32vaj"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qgdp7"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_qrjgk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fm8gc"]
+albedo_color = Color(1, 0, 0, 1)
+
+[node name="Guard" type="CharacterBody3D" unique_id=1189142077]
+script = ExtResource("1_32vaj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=906086797]
+shape = SubResource("CapsuleShape3D_qgdp7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=828761261]
+mesh = SubResource("CapsuleMesh_qrjgk")
+surface_material_override/0 = SubResource("StandardMaterial3D_fm8gc")

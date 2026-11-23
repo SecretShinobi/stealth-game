@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://drt1kxh1h6q5y"]
 
 [ext_resource type="PackedScene" uid="uid://cdlq3l6u53nqu" path="res://Player/player controller.tscn" id="1_37kl0"]
+[ext_resource type="PackedScene" uid="uid://e77espp0yy66" path="res://npcs/guard.tscn" id="2_6uvix"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_5h0dj"]
 
@@ -27,6 +28,14 @@ sky_material = SubResource("ProceduralSkyMaterial_ppyta")
 [sub_resource type="Environment" id="Environment_8uh7m"]
 background_mode = 2
 sky = SubResource("Sky_37kl0")
+
+[sub_resource type="Curve3D" id="Curve3D_6uvix"]
+closed = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, -10, 0, 0, 0, 0, 0, 0, 10, 0, -10, 0, 0, 0, 0, 0, 0, -10, 0, -10),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
 
 [node name="Test" type="Node3D" unique_id=1359998213]
 
@@ -57,3 +66,13 @@ environment = SubResource("Environment_8uh7m")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Env" unique_id=507704634]
 transform = Transform3D(1, 0, 0, 0, 0.9077775, 0.4194521, 0, -0.4194521, 0.9077775, 0, 0, 0)
+
+[node name="Path3D" type="Path3D" parent="." unique_id=1889706198]
+curve = SubResource("Curve3D_6uvix")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="Path3D" unique_id=1603181586]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, -10)
+
+[node name="Guard" parent="Path3D/PathFollow3D" unique_id=1189142077 node_paths=PackedStringArray("patrol") instance=ExtResource("2_6uvix")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 3.5771632, 0)
+patrol = NodePath("../..")
