@@ -16,8 +16,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5686909)
 current = true
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1345508243]
+[node name="Hitbox" type="CollisionShape3D" parent="." unique_id=1345508243]
 shape = SubResource("CapsuleShape3D_5h0dj")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=792718843]
+[node name="Model" type="MeshInstance3D" parent="." unique_id=792718843]
 mesh = SubResource("CapsuleMesh_5h0dj")
